@@ -34,7 +34,7 @@ Claude also uses the Zof tools on its own when your question needs them. Every t
 - release: `zof_get_release_decision`, `zof_explain_block`, `zof_get_evidence_status`, `zof_list_decisions`,
   `zof_get_policy_requirements`, `zof_get_change_record`, `zof_replay_decision`;
 - console: `zof_list_runs`, `zof_get_run`, `zof_get_test_health`, `zof_list_schedules`, `zof_get_system_graph`,
-  `zof_get_reports`, `zof_ask_copilot`;
+  `zof_get_reports`, `zof_ask_copilot` (asks Zof);
 - run tests: `zof_list_available_tests` (what Zof can run), `zof_run_tests` (two steps: a preview with the commit and
   estimated credits plus a single-use confirm token, then the run once you say yes), `zof_cancel_run`.
 
