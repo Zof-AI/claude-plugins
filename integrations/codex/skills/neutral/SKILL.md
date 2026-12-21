@@ -24,11 +24,14 @@ signed-in browser, never from here. With `total` 0, say "Nothing is waiting for 
 
 ## bring
 
-Only when the user asks for it. Run from this folder:
-`zof-neutral room "<room>" --bring --browser`, passing on only `--from claude|codex`, `--session <id>` and
-`--brief-only` if the user gave them. Without a room name, list the rooms and ask; don't guess. Then say the brief is
-open in the browser (give the printed link), and nothing starts until the user presses **Start**. Their folder and
-this session stay as they are, and secret-looking files such as `.env` and keys are never brought in.
+Only when the user asks for it. First run `zof-neutral room --json` and find the room whose `id` equals the user's
+room, or whose `title` matches it ignoring case. Exactly one match: use its `id`; otherwise list the rooms and ask,
+don't guess. Check that the room ID and any session ID contain only letters, digits, `_`, `-` and `.`; never put a
+room name or other user text into the command. Then run from this folder, with each ID in single quotes:
+`zof-neutral room '<room id>' --bring --browser`, adding only `--from claude|codex`, `--session '<session id>'` and
+`--brief-only` if the user gave them. Then say the brief is open in the browser (give the printed link), and nothing
+starts until the user presses **Start**. Their folder and this session stay as they are, and secret-looking files
+such as `.env` and keys are never brought in.
 
 ## When it fails
 
