@@ -89,6 +89,29 @@ claude mcp add --transport http zof https://mcp.zof.ai/mcp --header "Authorizati
 
 Keep the token in your CI's secret store, never in a file in the repository.
 
+## Neutral
+
+The `neutral` plugin brings Neutral into Claude Code, so you don't need to remember a terminal command. It runs your
+installed `zof-neutral` command, which finds your server and sign-in as it does in a terminal; the plugin stores no
+address or token.
+
+```
+/plugin install neutral@zof
+```
+
+| Skill | What it does |
+| --- | --- |
+| `/neutral:rooms` | Lists the rooms you can open. |
+| `/neutral:status` | What waits for you: agents asking for your OK and teammates' requests, each with its page. |
+| `/neutral:bring "Checkout retry"` | Brings this folder's Claude Code or Codex work into the room as a new agent. The brief opens in your browser and nothing starts until you press **Start**. Takes `--from claude\|codex`, `--session <id>` and `--brief-only`. |
+
+When something waits for you, a new session (and a prompt, at most every 10 minutes, when the count changes) shows
+one line. Set `NEUTRAL_HINTS=off` to turn it off. Without Neutral installed, the skills print the install line and the
+hint stays silent.
+
+**Codex.** Copy `integrations/codex/skills/neutral` to `~/.agents/skills/neutral` (or `.agents/skills/neutral` in a
+repository). Then `$neutral rooms`, `$neutral status` and `$neutral bring "Checkout retry"` do the same.
+
 ## Help
 
 - Docs: https://console.zof.ai/help
