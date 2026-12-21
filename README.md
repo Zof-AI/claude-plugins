@@ -27,16 +27,19 @@ From a shell, the same steps are `claude plugin marketplace add Zof-AI/claude-pl
 | `/zof:explain-block` | "Why is my release blocked?" Gives the blocking reasons, the missing evidence and what unblocks it. |
 | `/zof:test-runs` | "Did my tests pass in Zof?" Gives the latest runs, the failing results and help fixing them. |
 | `/zof:run-tests` | "Run the tests in Zof." Lists what can run, shows the cost, and starts a run only after your yes. |
+| `/zof:app-tests` | "Test my desktop app." Tests a desktop app, a mobile app or a routine after your yes, and waits for the result. |
 
-Claude also uses the Zof tools on its own when your question needs them. Every tool is read-only except the three that run tests:
+Claude also uses the Zof tools on its own when your question needs them. Every tool is read-only except the ones that start runs:
 
 - `zof_check_change`: preview whether a change will ship (read-only, free; a preview, not a decision);
 - release: `zof_get_release_decision`, `zof_explain_block`, `zof_get_evidence_status`, `zof_list_decisions`,
   `zof_get_policy_requirements`, `zof_get_change_record`, `zof_replay_decision`;
 - console: `zof_list_runs`, `zof_get_run`, `zof_get_test_health`, `zof_list_schedules`, `zof_get_system_graph`,
-  `zof_get_reports`, `zof_ask_copilot` (asks Zof);
+  `zof_get_reports`, `zof_list_routines`, `zof_ask_copilot` (asks Zof);
 - run tests: `zof_list_available_tests` (what Zof can run), `zof_run_tests` (two steps: a preview with the commit and
-  estimated credits plus a single-use confirm token, then the run once you say yes), `zof_cancel_run`.
+  estimated credits plus a single-use confirm token, then the run once you say yes), `zof_cancel_run`;
+- test apps: `zof_start_desktop_test`, `zof_start_mobile_test`, `zof_run_routine` (the same two steps; the preview
+  lists anything missing with the link that fixes it), and `zof_wait_for_run` (read-only; waits for the result).
 
 Running tests needs the **Run tests** permission (OAuth scope `zof:run`). If you connected before it existed, run
 `/mcp`, choose `zof`, and reconnect to grant it.
