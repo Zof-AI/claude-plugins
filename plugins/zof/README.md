@@ -12,7 +12,7 @@ Install in Claude Code:
 /plugin install zof@zof
 ```
 
-Skills: `/zof:ship-check`, `/zof:explain-block`, `/zof:test-runs`, `/zof:run-tests`. Set `ZOF_MCP_URL` to use another server address.
+Skills: `/zof:ship-check`, `/zof:explain-block`, `/zof:test-runs`, `/zof:run-tests`, `/zof:app-tests`. Set `ZOF_MCP_URL` to use another server address.
 Install steps, the tool list and help links are in the marketplace README: https://github.com/Zof-AI/claude-plugins.
 
 Push check: a warn-only `PreToolUse` hook runs on `git push`, `gh pr create` and `gh pr merge`. It adds a reminder
